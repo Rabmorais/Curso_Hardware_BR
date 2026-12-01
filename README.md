@@ -1,12 +1,12 @@
-# Curso_Hardware_BR
+# Assistente para Propostas Técnicas de uma empresa
 
-Assistente em Python que usa um LLM para ajudar na redação propostas técnicas.
+Assistente em Python que usa um LLM para ajudar na redação de propostas técnicas.
 
 > **Contexto:** A ideia surgiu de uma demanda real que ocorre no meu trabalho, pensando em facilitar a vida dos coordenadores que tem que redigir propostas técnicas para conseguir pegar projetos/trabalhos. Para esse projeto, a fim de resguardar o pessoal, usei uma empresa fictícia, a **Compartilhando Árvores**, baseada na empresa onde trabalho, com algumas mudanças.
 
 ## Sobre a Compartilhando Árvores
 
-A **Compartilhando Árvores** é uma empresa do setor ambienal, faz plantio de mudas de árvores, trabalha com geoprocessamento e atua em projetos de conservação.
+A **Compartilhando Árvores** é uma empresa do setor ambiental, faz plantio de mudas de árvores, trabalha com geoprocessamento e atua em projetos de conservação.
 
 ---
 
@@ -19,7 +19,7 @@ A **Compartilhando Árvores** é uma empresa do setor ambienal, faz plantio de m
     R: Os coordenadores da Compartilhando Árvores, que precisam elaborar e enviar propostas técnicas aos clientes para conseguir novos trabalhos.
 
 - **qual será a entrada;**
-    R: Um texto livre, escrito de forma informal (informal aqui seria ele escrevendo as informações e dados sem se importar com a formatação, do mesmo modo que pessoam fazem com ChatBox comuns) pelo coordenador, com orientações na tela sobre o que incluir.
+    R: Um texto livre, escrito de forma informal (informal aqui seria ele escrevendo as informações e dados sem se importar com a formatação, do mesmo modo que pessoas fazem com ChatBox comuns) pelo coordenador, com orientações na tela sobre o que incluir.
     - **Informações essenciais** (sem elas a proposta não é gerada): objetivo, metodologia e produtos.
     - **Informações secundárias** (se faltarem, a proposta é gerada, com a marcação `[preencher]`): prazo, contrapartidas e equipe.
     - Se faltar alguma informação essencial, a aplicação avisa o que está faltando e orienta o coordenador a complementar.
@@ -54,11 +54,10 @@ A **Compartilhando Árvores** é uma empresa do setor ambienal, faz plantio de m
 
 ---
 
-## Melhorias futuras (Foram pensado alguns problemas, mas por ser mais simples, optei por eliminar, mas podem vir a enrtrar como melhoria futura, ai coloquei aqui porque achei interessante)
+## Melhorias futuras (Foram pensado alguns problemas, mas por ser mais simples, optei por eliminar, mas podem vir a entrar como melhoria futura, ai coloquei aqui porque achei interessante)
 
 - **Orçamento:** gerar um orçamento a partir dos valores informados pelo coordenador. 
 
 ## Privacidade
 
 Nos testes serão usados apenas dados fictícios. Propostas reais contêm dados de clientes, então o uso real exige atenção à LGPD e à política de dados do provedor do LLM.
-W
