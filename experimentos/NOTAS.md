@@ -34,4 +34,20 @@ Mudei uma configuração do pedido (thinkingLevel low) e aumentei o tempo de esp
 
 Então troquei no .env para o modelo gemini-3.1-flash-lite, que é mais leve. Deu certo, vou usar esse modelo.
 
+---
+
+## Teste de temperatura
+
+Data: 02/12/2026
+
+Rodei o primeiro_teste.py 3 vezes com temperatura 0.2 e 3 vezes com 1.5, com a mesma pergunta.
+
+Com 0.2 as frases sairam bem parecidas, quase sempre começando com "Somos uma empresa dedicada ao reflorestamento". Numa delas o modelo escreveu "A [Nome da Empresa]", porque ele não sabia o nome da empresa, então na aplicação tenho que colocar os dados da empresa na instrução de sistema.
+
+Com 1.5 cada frase saiu de um jeito diferente, mais compridas, e o modelo colocou coisas que eu não pedi, tipo "espécies nativas" e "recuperação de áreas degradadas". Numa proposta isso é ruim porque ele pode inventar informação.
+
+O tempo de resposta foi parecido nas duas, entre 1 e 2 segundos.
+
+Decidi usar temperatura 0.3 e timeout de 30 segundos.
+
 
