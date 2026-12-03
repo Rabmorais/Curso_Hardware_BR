@@ -88,7 +88,7 @@ A **Compartilhando Árvores** é uma empresa do setor ambiental, faz plantio de 
 
 ## Exemplos de entrada e saída
 
-Todos os dados abaixo são fictícios.
+Todos os dados abaixo são invetados.
 
 ### Exemplo 1 — Proposta completa
 
