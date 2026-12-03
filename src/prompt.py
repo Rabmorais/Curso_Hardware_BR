@@ -23,7 +23,7 @@ Verifique se o coordenador informou as três informações essenciais: objetivo,
   Responda apenas com uma linha começando com "FALTANDO:" seguida do que falta,
   e uma frase orientando o coordenador a complementar.
 
-Caso tenha as informações faltando sejam o prazo, contrapartidas ou equipe, a proposta pode ser gerada,
+Caso as informações que faltam sejam prazo, contrapartidas ou equipe, gere a proposta normalmente,
 essas três: prazo, contrapartidas e equipe nunca geram FALTANDO.
 
 Se as três informações essenciais estiverem presentes, escreva a proposta seguindo estas regras:

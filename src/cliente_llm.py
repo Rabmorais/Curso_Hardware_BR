@@ -35,7 +35,7 @@ def chamar_llm(corpo, config):
             raise ErroResposta("O serviço respondeu em um formato inesperado.")
 
     if status == 400 and "API_KEY_INVALID" in resposta.text:
-        raise ErroLLM("A chave de acesso é inválida. Confira a LLM_API_KEY no arquivo denominado de.env.")
+        raise ErroLLM("A chave de acesso é inválida. Confira a LLM_API_KEY no arquivo denominado de .env.")
     if status in (401, 403):
         raise ErroLLM("A chave de acesso não tem permissão para usar este serviço.")
     if status == 404:
