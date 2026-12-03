@@ -1,7 +1,6 @@
-import requests
-
+from src.cliente_llm import chamar_llm
 from src.config import carregar_config
-from src.erros import ErroConfiguracao
+from src.erros import ErroConfiguracao, ErroLLM, ErroResposta
 from src.prompt import montar_corpo
 
 try:
@@ -27,22 +26,15 @@ while True:
     linhas.append(linha)
 texto_coordenador = "\n".join(linhas)
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{config['modelo']}:generateContent"
 corpo = montar_corpo(texto_coordenador, config)
 
 print("Gerando a proposta, aguarde...")
 print()
-resposta = requests.post(
-    url,
-    headers={"x-goog-api-key": config["chave"]},
-    json=corpo,
-    timeout=config["timeout"],
-)
-
-if resposta.status_code != 200:
-    print("Erro ao chamar o LLM. Status HTTP:", resposta.status_code)
+try:
+    dados = chamar_llm(corpo, config)
+except (ErroLLM, ErroResposta) as erro:
+    print("Erro:", erro)
     raise SystemExit(1)
 
-dados = resposta.json()
 texto_gerado = dados["candidates"][0]["content"]["parts"][0]["text"]
 print(texto_gerado)
