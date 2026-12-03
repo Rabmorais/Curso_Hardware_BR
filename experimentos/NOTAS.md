@@ -11,7 +11,7 @@ Os scripts desta pasta são testes, não fazendo parte do documento final.
 
 ---
 
-## Falha 1 — Modelo `gemini-2.5-flash` indisponível (404)
+## Falha — Modelo `gemini-2.5-flash` indisponível (404)
 
 **Data:** 01/12/2026
 
