@@ -28,6 +28,10 @@ Os scripts desta pasta são testes, não fazendo parte do documento final.
 
 **Data:** 02/12/2026
 
-Depois de trocar para o 3.8, rodei o `primeiro_teste.py` duas vezes e nas duas o programa ficou esperando e parou depois de 30 segundos, mostrando um erro enorme no terminal. A última linha do erro dizia `requests.exceptions.ReadTimeout`, ou seja, o Google recebeu o pedido mas não respondeu a tempo. A lista de modelos (`listar_modelos.py`) funcionava normal, então a internet e a chave estavam ok. Ainda estou vendo como resolver.
+Depois de trocar para o 3.8, rodei o `primeiro_teste.py` duas vezes e nas duas o programa ficou esperando e parou depois de 30 segundos, mostrando um erro enorme no terminal. A última linha do erro dizia `requests.exceptions.ReadTimeout`, ou seja, o Google recebeu o pedido mas não respondeu a tempo. A lista de modelos (`listar_modelos.py`) funcionava normal, então a internet e a chave estavam ok.
+
+Mudei uma configuração do pedido (thinkingLevel low) e aumentei o tempo de espera pra 90 segundos. Ai o Google passou a responder rapido, mas com erro 503, dizendo que o modelo 3.8 estava com muita procura e pra tentar mais tarde. Tentei 3 vezes e deu o mesmo erro.
+
+Então troquei no .env para o modelo gemini-3.1-flash-lite, que é mais leve. Deu certo, vou usar esse modelo.
 
 

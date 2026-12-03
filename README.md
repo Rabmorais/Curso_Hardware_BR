@@ -39,7 +39,7 @@ A **Compartilhando Árvores** é uma empresa do setor ambiental, faz plantio de 
     R:
     - **Modelo:** *(avaliar ainda qual !!! )*
     - **Temperatura:** média para baixa. Alta o suficiente para elaborar os textos sem ficar travado, mas baixa o suficiente para manter o padrão entre as propostas. *(valor a definir !!!)*
-    - **Limite de tokens de saída:** *(verificar !)*
+    - **Limite de tokens de saída:** *(valor a definir !)* Nos testes, o modelo usou 143 tokens "pensando" (raciocínio interno) para escrever uma resposta de só 22 tokens. Esse raciocínio também conta dentro do limite, então o limite não pode ser baixo demais, senão a resposta pode sair cortada ou vazia.
     - **Instrução de sistema:** o modelo atuará como assistente de elaboração de propostas técnicas da empresa Compartilhando Árvores.
     - **Timeout:** *(a definir, considerando respostas curtas e longas)*
 
