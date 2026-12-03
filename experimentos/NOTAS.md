@@ -22,4 +22,12 @@ Os scripts desta pasta são testes, não fazendo parte do documento final.
 
 **Como foi tratado:** troca do modelo para `gemini-3.8-flash` no `.env` e no `.env.example`.
 
+---
+
+## Falha — Demora na resposta com o `gemini-3.8-flash` (timeout)
+
+**Data:** 02/12/2026
+
+Depois de trocar para o 3.8, rodei o `primeiro_teste.py` duas vezes e nas duas o programa ficou esperando e parou depois de 30 segundos, mostrando um erro enorme no terminal. A última linha do erro dizia `requests.exceptions.ReadTimeout`, ou seja, o Google recebeu o pedido mas não respondeu a tempo. A lista de modelos (`listar_modelos.py`) funcionava normal, então a internet e a chave estavam ok. Ainda estou vendo como resolver.
+
 

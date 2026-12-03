@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 chave = os.getenv("LLM_API_KEY")
-modelo = os.getenv("LLM_MODEL", "gemini-2.5-flash")
+modelo = os.getenv("LLM_MODEL", "gemini-3.8-flash")
 
 if not chave:
     print("LLM_API_KEY não encontrada")
