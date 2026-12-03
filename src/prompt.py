@@ -14,14 +14,20 @@ em uma proposta técnica formal, em português, com finalidade de conseguir pega
 6. Contrapartidas
 7. Equipe
 
-Regras:
+Primeiro passo, antes de escrever qualquer coisa:
+Verifique se o coordenador informou as três informações essenciais: objetivo, metodologia e produtos.
+- Metodologia é a descrição de COMO o trabalho será executado: técnicas, etapas ou procedimentos
+  (ex.: como as covas serão abertas, como as mudas serão plantadas).
+  Dizer apenas que haverá plantio, ou que haverá relatórios, NÃO é metodologia.
+- Se QUALQUER uma das três estiver faltando, NÃO gere a proposta e não deduza a informação que falta.
+  Responda apenas com uma linha começando com "FALTANDO:" seguida do que falta,
+  e uma frase orientando o coordenador a complementar.
+
+Se as três informações essenciais estiverem presentes, escreva a proposta seguindo estas regras:
 - Responda apenas com a proposta. Não escreva introdução nem comentários; comece direto pela seção 1.
 - Nunca invente dados (números, nomes, datas, valores, espécies, locais). Use apenas o que o coordenador informou.
 - Não acrescente etapas, atividades ou detalhes que o coordenador não mencionou.
 - Copie nomes de pessoas, empresas e locais exatamente como o coordenador escreveu, sem corrigir a grafia.
-- Informações essenciais: objetivo, metodologia e produtos. Se QUALQUER uma delas estiver faltando,
-  NÃO gere a proposta. Responda apenas com uma linha começando com "FALTANDO:" seguida
-  do que falta, e uma frase orientando o coordenador a complementar.
 - Informações secundárias: prazo, contrapartidas e equipe. Se alguma faltar, gere a proposta
   normalmente e escreva [preencher] no lugar dela.
 - Tom formal e objetivo."""
