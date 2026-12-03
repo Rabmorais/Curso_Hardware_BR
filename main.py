@@ -1,14 +1,12 @@
-
-import os
 import requests
-from dotenv import load_dotenv
 
-load_dotenv()
-chave = os.getenv("LLM_API_KEY")
-modelo = os.getenv("LLM_MODEL", "gemini-3.1-flash-lite")
+from src.config import carregar_config
+from src.erros import ErroConfiguracao
 
-if not chave:
-    print("LLM_API_KEY não encontrada.")
+try:
+    config = carregar_config()
+except ErroConfiguracao as erro:
+    print("Erro de configuração:", erro)
     raise SystemExit(1)
 
 INSTRUCAO_SISTEMA = """Você é o assistente de elaboração de propostas técnicas da empresa Compartilhando Árvores.
@@ -53,13 +51,13 @@ while True:
     linhas.append(linha)
 texto_coordenador = "\n".join(linhas)
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+url = f"https://generativelanguage.googleapis.com/v1beta/models/{config['modelo']}:generateContent"
 corpo = {
     "system_instruction": {"parts": [{"text": INSTRUCAO_SISTEMA}]},
     "contents": [{"role": "user", "parts": [{"text": texto_coordenador}]}],
     "generationConfig": {
-        "temperature": 0.3,
-        "maxOutputTokens": 4096,
+        "temperature": config["temperatura"],
+        "maxOutputTokens": config["max_tokens"],
         "thinkingConfig": {"thinkingLevel": "low"},
     },
 }
@@ -68,9 +66,9 @@ print("Gerando a proposta, aguarde...")
 print()
 resposta = requests.post(
     url,
-    headers={"x-goog-api-key": chave},
+    headers={"x-goog-api-key": config["chave"]},
     json=corpo,
-    timeout=30,
+    timeout=config["timeout"],
 )
 
 if resposta.status_code != 200:
