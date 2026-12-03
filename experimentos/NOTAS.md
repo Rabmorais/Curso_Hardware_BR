@@ -62,4 +62,6 @@ Mas no teste sem metodologia, que antes respondia "FALTANDO: Metodologia", ele p
 
 Pra tentar arrumar, coloquei na instrução que a verificação das informações essenciais é o primeiro passo, antes de escrever, e expliquei o que conta como metodologia (como o trabalho vai ser feito) e o que não conta (só dizer que vai ter plantio ou relatório).
 
+Data: 03/12/2026
 
+Mais um ajuste no prompt. Durante os teste do p0-intermediário, para testar mensagens de erros, testou com informações faltando as informações de contrapartida e equipe. A ideia era que gerasse e apontasse que está faltando com [preencher], porém, ele apontou faltando essas informações como se fossem essenciais e não gerou. Ai ajustou o prompt, apontando que essas nunca gera, o "FALTANDO".
