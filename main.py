@@ -1,40 +1,14 @@
+from src.cliente_llm import chamar_llm
+from src.config import carregar_config
+from src.erros import ErroConfiguracao, ErroEntrada, ErroLLM, ErroResposta
+from src.processamento import extrair_texto, falta_informacao_essencial, validar_entrada
+from src.prompt import montar_corpo
 
-import os
-import requests
-from dotenv import load_dotenv
-
-load_dotenv()
-chave = os.getenv("LLM_API_KEY")
-modelo = os.getenv("LLM_MODEL", "gemini-3.1-flash-lite")
-
-if not chave:
-    print("LLM_API_KEY não encontrada.")
+try:
+    config = carregar_config()
+except ErroConfiguracao as erro:
+    print("Erro de configuração:", erro)
     raise SystemExit(1)
-
-INSTRUCAO_SISTEMA = """Você é o assistente de elaboração de propostas técnicas da empresa Compartilhando Árvores.
-
-Dados da empresa (use sempre na seção "Informações da empresa"):
-- Nome: Compartilhando Árvores
-- Área de atuação: setor ambiental, com plantio de mudas de árvores, geoprocessamento (elaboraçãod e mapas e análies geoespaciais) e projetos de conservação.
-
-Sua tarefa: transformar as informações escritas pelo coordenador (a pessoa que vai lhe escrever), de forma livre e informal,
-em uma proposta técnica formal, em português, com finalidade de conseguir pegar o projheto. Será organizada exatamente nestas seções:
-1. Informações da empresa
-2. Objetivo
-3. Metodologia
-4. Produtos a serem entregues
-5. Prazo
-6. Contrapartidas
-7. Equipe
-
-Regras:
-- Nunca invente dados (números, nomes, datas, valores, espécies, locais). Use apenas o que o coordenador informou.
-- Informações essenciais: objetivo, metodologia e produtos. Se QUALQUER uma delas estiver faltando,
-  NÃO gere a proposta. Responda apenas com uma linha começando com "FALTANDO:" seguida
-  do que falta, e uma frase orientando o coordenador a complementar.
-- Informações secundárias: prazo, contrapartidas e equipe. Se alguma faltar, gere a proposta
-  normalmente e escreva [preencher] no lugar dela.
-- Tom formal e objetivo."""
 
 print("=== Assistente de Propostas Técnicas da empresa Compartilhando Árvores ===")
 print()
@@ -45,38 +19,39 @@ print()
 print("Pode escrever em várias linhas. Para terminar, deixe uma linha em branco e aperte Enter.")
 print()
 
-linhas = []
 while True:
-    linha = input()
-    if linha == "":
-        break
-    linhas.append(linha)
-texto_coordenador = "\n".join(linhas)
+    linhas = []
+    while True:
+        linha = input()
+        if linha == "":
+            break
+        linhas.append(linha)
+    texto_coordenador = "\n".join(linhas)
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
-corpo = {
-    "system_instruction": {"parts": [{"text": INSTRUCAO_SISTEMA}]},
-    "contents": [{"role": "user", "parts": [{"text": texto_coordenador}]}],
-    "generationConfig": {
-        "temperature": 0.3,
-        "maxOutputTokens": 4096,
-        "thinkingConfig": {"thinkingLevel": "low"},
-    },
-}
+    try:
+        validar_entrada(texto_coordenador)
+        break
+    except ErroEntrada as erro:
+        print("Atenção:", erro)
+        print()
+
+corpo = montar_corpo(texto_coordenador, config)
 
 print("Gerando a proposta, aguarde...")
 print()
-resposta = requests.post(
-    url,
-    headers={"x-goog-api-key": chave},
-    json=corpo,
-    timeout=30,
-)
-
-if resposta.status_code != 200:
-    print("Erro ao chamar o LLM. Status HTTP:", resposta.status_code)
+try:
+    dados = chamar_llm(corpo, config)
+    texto_gerado, cortada = extrair_texto(dados)
+except (ErroLLM, ErroResposta) as erro:
+    print("Erro:", erro)
     raise SystemExit(1)
 
-dados = resposta.json()
-texto_gerado = dados["candidates"][0]["content"]["parts"][0]["text"]
-print(texto_gerado)
+if falta_informacao_essencial(texto_gerado):
+    print("A proposta não foi gerada porque faltam informações essenciais.")
+    print()
+    print(texto_gerado)
+else:
+    print(texto_gerado)
+    if cortada:
+        print()
+        print("Atenção: a resposta atingiu o limite de tamanho e pode estar incompleta.")

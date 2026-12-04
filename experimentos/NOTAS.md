@@ -50,4 +50,18 @@ O tempo de resposta foi parecido nas duas, entre 1 e 2 segundos.
 
 Decidi usar temperatura 0.3 e timeout de 30 segundos.
 
+---
 
+## Falha — Mudei a instrução e o teste sem metodologia parou de funcionar
+
+Data: 02/12/2026
+
+Na instrução de sistema coloquei regras novas pra ele não escrever "Aqui está a proposta...", não corrigir os nomes (ele tinha trocado Jairo Gome por Jairo Gomes) e não inventar etapas. No teste completo melhorou tudo, começou direto na seção 1 e escreveu Jairo Gome certo.
+
+Mas no teste sem metodologia, que antes respondia "FALTANDO: Metodologia", ele passou a gerar a proposta e inventou uma metodologia ("plantio das mudas nas áreas selecionadas, seguido pelo monitoramento contínuo"). Ele tirou isso do relatório de acompanhamento que eu tinha escrito.
+
+Pra tentar arrumar, coloquei na instrução que a verificação das informações essenciais é o primeiro passo, antes de escrever, e expliquei o que conta como metodologia (como o trabalho vai ser feito) e o que não conta (só dizer que vai ter plantio ou relatório).
+
+Data: 03/12/2026
+
+Mais um ajuste no prompt. Durante os teste do p0-intermediário, para testar mensagens de erros, testou com informações faltando as informações de contrapartida e equipe. A ideia era que gerasse e apontasse que está faltando com [preencher], porém, ele apontou faltando essas informações como se fossem essenciais e não gerou. Ai ajustou o prompt, apontando que essas nunca gera, o "FALTANDO".
