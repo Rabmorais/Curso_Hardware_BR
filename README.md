@@ -159,7 +159,7 @@ A **Compartilhando Árvores** é uma empresa do setor ambiental, faz plantio de 
    ```bash
    cp .env.example .env
    ```
-   No Windows: `copy .env.example .env`. Depois, abrir o `.env` num editor de texto e trocar `sua_chave_de_api_aqui` pela sua chave. O `.env` fica assim:
+   No Windows: `copy .env.example .env`. O `.env` e o `.env.example` são arquivos ocultos (o nome começa com ponto), por isso não aparecem no `ls` comum. Para vê-los, use `ls -a`. No gerenciador de arquivos do Linux, aperte **Ctrl+H** para mostrar os ocultos. Depois, abrir o `.env` num editor de texto e trocar `sua_chave_de_api_aqui` pela sua chave. O `.env` fica assim:
    ```
    LLM_API_KEY=sua_chave_aqui
    LLM_MODEL=gemini-3.1-flash-lite
@@ -337,5 +337,4 @@ Erro de configuração: A chave de acesso ao Gemini (LLM_API_KEY) não foi confi
 ## Melhorias futuras (Foram pensado alguns problemas, mas por ser mais simples, optei por eliminar, mas podem vir a entrar como melhoria futura, ai coloquei aqui porque achei interessante)
 
 - **Orçamento:** gerar um orçamento a partir dos valores informados pelo coordenador. 
-
 
