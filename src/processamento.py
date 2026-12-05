@@ -1,4 +1,9 @@
+import logging
+
 from src.erros import ErroEntrada, ErroResposta
+from src.registro import NOME_REGISTRO
+
+registro = logging.getLogger(NOME_REGISTRO)
 
 TAMANHO_MINIMO_ENTRADA = 20
 
@@ -22,7 +27,15 @@ def extrair_texto(dados):
     if not texto.strip():
         raise ErroResposta("O serviço devolveu uma resposta vazia. Tente novamente.")
 
-    cortada = candidato.get("finishReason") == "MAX_TOKENS"
+    motivo = candidato.get("finishReason")
+    uso = dados.get("usageMetadata", {})
+    registro.info(
+        f"Resposta processada | motivo={motivo} | caracteres={len(texto.strip())} "
+        f"| tokens_resposta={uso.get('candidatesTokenCount')} "
+        f"| tokens_raciocinio={uso.get('thoughtsTokenCount')}"
+    )
+
+    cortada = motivo == "MAX_TOKENS"
     return texto.strip(), cortada
 
 
