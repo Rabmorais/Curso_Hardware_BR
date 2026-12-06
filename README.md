@@ -2,7 +2,7 @@
 
 Assistente em Python que usa um LLM para ajudar na redação de propostas técnicas.
 
-**Vídeo de demonstração:** *link*
+**Vídeo de demonstração:** https://youtu.be/F0XcQaEtvBU
 
 > **Contexto:** A ideia surgiu de uma demanda real que ocorre no meu trabalho, pensando em facilitar a vida dos coordenadores que tem que redigir propostas técnicas para conseguir pegar projetos/trabalhos. Para esse projeto, a fim de resguardar o pessoal, usei uma empresa fictícia, a **Compartilhando Árvores**, baseada em uma empresa real, mas em um contexto fictício.
 
@@ -46,18 +46,7 @@ A **Compartilhando Árvores** é uma empresa do setor ambiental, faz plantio de 
     - **Modelo:** `gemini-3.1-flash-lite`, configurado na variável `LLM_MODEL` do `.env`. Acabei optando por esse modelo, pois testei 2 outros do Gemini antes, o `gemini-2.5-flash` que acabou por responder um erro 404 (não disponível para novos usuários) e o `gemini-3.8-flash` que deu timeout e depois erro 503 (alta demanda).
     - **Temperatura:** 0.3 (média para baixa). Alta o suficiente para elaborar os textos sem ficar travado, mas baixa o suficiente para manter o padrão entre as propostas. Nos testes, com 0.2 as respostas saíram parecidas entre si; com 1.5 o modelo variou muito e acrescentou informações que não foram pedidas.
     - **Limite de tokens de saída:** 4096. Nos testes, o modelo usou 143 tokens pensando para escrever uma resposta de só 22 tokens. Uma proposta completa ocupa algumas centenas de tokens, então 4096 foi estabelecido, esse valor veio de pesquisas em foruns do Reddit, onde discussões entre pessoas apresentavam esse valor. Num teste com o limite em 300, a proposta foi cortada no meio da seção 4 e a aplicação avisou que a resposta podia estar incompleta.
-    - **Nível de raciocínio (`thinkingLevel`):** `low`. Para reorganizar um texto em seções, o modelo não precisa de raciocínio longo; com `low` a resposta vem mais rápido e gasta menos tokens.
-    - **Instrução de sistema:** o modelo atuará como assistente de elaboração de propostas técnicas da empresa Compartilhando Árvores. O texto completo está em `src/prompt.py`: dados da empresa, as 7 seções, a verificação das informações essenciais (primeiro passo) e as regras (não inventar dados, não corrigir nomes, não escrever introdução, usar `[preencher]`).
-    - **Timeout:** 30 segundos. Nos testes, respostas curtas chegaram entre 1 e 2 segundos. Uma proposta completa é mais longa e pode demorar mais, então 30 segundos é um tempo legal.
-    - **Onde alterar:** modelo, temperatura, limite de tokens e timeout ficam no arquivo `.env` e podem ser mudados sem mexer no código. Se uma variável não existir, o programa usa o valor padrão; se tiver um valor inválido, mostra um erro de configuração.
-
-    | Variável no `.env` | Padrão | Valores aceitos |
-    |---|---|---|
-    | `LLM_API_KEY` | `chave-api` | A chave da API do modelo, essa chave é pessoal, então a minha não está colocada, quem for testar, deve se cadastrar e obter |
-    | `LLM_MODEL` | `gemini-3.1-flash-lite` | Nome de um modelo do Gemini que gera texto |
-    | `LLM_TEMPERATURE` | `0.3` | Número de 0 a 2 |
-    | `LLM_MAX_TOKENS` | `4096` | Número inteiro de 1 a 65536 |
-    | `LLM_TIMEOUT` | `30` | Segundos, de 0.01 a 300 |
+    - **Nível de raciocínio (`thinkingLevel`):** `low`. Para reorganizar um texto em seções, o modelo não precisa de  | Segundos, de 0.01 a 300 |
 
 - **como o código será organizado;**
     R: As responsabilidades das funções ficam em arquivos separados. Só o `cliente_llm.py` acessa a internet, o que permite testar as outras partes sem chamar a API.
@@ -231,6 +220,7 @@ Todos os dados inseridos como pedido para elaboração da proposta são invetado
 Essa proposta é para o plantio de árvores na cidade de São Paulo, no bairro de Pinheiros, serão plantadas 300 árvores em regiões a serem definidas. Serão plantadas apenas espécies nativas de pequeno porte a fim de não impactar na rede. As árvores plantadas em praças serão plantadas em espaços verdes, em calçadas, será aberto o buraco, delimirado a faixa verde e plantada ali. Entregamos um relatório de acompanhamentos dos plantios mensalmente, com locais plantados e o acopmpanhamento da muda. Será feito tudo em 1 ano.
 A equipe será composta por João Barreto, engenheiro florestal, Marcia Silva, coordenadora de plantio, e Pedro Albuquerque, Jairo Gome e Janaina Freire, técnicos de campo de plantio.
 Como contrapartida, a contratante deve informar os locais onde será feito o plantio e aprovar as espécies de mudas nativas.
+
 ```
 
 **Saída:**
