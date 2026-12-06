@@ -1,6 +1,12 @@
+import logging
+import time
+
 import requests
 
 from src.erros import ErroLLM, ErroResposta
+from src.registro import NOME_REGISTRO
+
+registro = logging.getLogger(NOME_REGISTRO)
 
 URL_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -8,6 +14,8 @@ URL_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 def chamar_llm(corpo, config):
     url = f"{URL_BASE}/{config['modelo']}:generateContent"
 
+    registro.info(f"Chamada ao LLM enviada | modelo={config['modelo']}")
+    inicio = time.perf_counter()
     try:
         resposta = requests.post(
             url,
@@ -16,17 +24,25 @@ def chamar_llm(corpo, config):
             timeout=config["timeout"],
         )
     except requests.exceptions.Timeout:
+        registro.error(f"Falha na chamada | tipo=Timeout | limite={config['timeout']}s")
         raise ErroLLM(
             f"O serviço demorou mais de {config['timeout']} segundos para responder. Por favor, tente novamente."
         )
     except requests.exceptions.ConnectionError:
+        registro.error("Falha na chamada | tipo=ConnectionError")
         raise ErroLLM(
             "Ocorreu um erro ao tentar se conectar ao serviço. Verifique sua conexão com a internet."
         )
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as erro:
+        registro.error(f"Falha na chamada | tipo={type(erro).__name__}")
         raise ErroLLM("Falha de comunicação com o serviço. Tente novamente.")
 
+    duracao = time.perf_counter() - inicio
     status = resposta.status_code
+    if status == 200:
+        registro.info(f"Resposta do LLM | status={status} | tempo={duracao:.2f}s")
+    else:
+        registro.warning(f"Resposta do LLM com erro | status={status} | tempo={duracao:.2f}s")
 
     if status == 200:
         try:
